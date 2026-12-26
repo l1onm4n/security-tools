@@ -34,9 +34,3 @@ Erfahrene Angreifer erkennen schnell, dass kein echtes System dahintersteckt. Ei
 Unter Windows heißt der Befehl meist `python` oder `py` statt `python3`.
 
 Schritt für Schritt, auch bei Problemen: [Anleitung](ANLEITUNG.md)
-
-## Tests
-
-```bash
-python3 -m unittest
-```

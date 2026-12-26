@@ -6,9 +6,6 @@
   "engines": {
     "node": ">=20"
   },
-  "scripts": {
-    "test": "node --test"
-  },
   "dependencies": {
     "playwright": "~1.65.0",
     "tldts": "^7.6.10"

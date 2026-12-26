@@ -27,9 +27,3 @@ Cookies: 1
 - Gemessen wird die Startansicht etwa 5 Sekunden lang. Manche Seiten verhalten sich bei automatisierten Browsern anders.
 
 Schritt für Schritt, auch bei Problemen: [Anleitung](ANLEITUNG.md)
-
-## Tests
-
-```bash
-npm test
-```

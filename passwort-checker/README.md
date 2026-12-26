@@ -32,11 +32,3 @@ Das Passwort wird unsichtbar eingegeben und nie als Argument übergeben, damit e
 - Am besten: ein Passwort-Manager, für jeden Dienst ein eigenes Passwort, dazu Zwei-Faktor-Anmeldung.
 
 Schritt für Schritt, auch bei Problemen: [Anleitung](ANLEITUNG.md)
-
-## Tests
-
-```bash
-python3 -m unittest
-```
-
-Die Tests brauchen kein Internet.
