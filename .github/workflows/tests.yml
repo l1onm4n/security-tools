@@ -1,0 +1,48 @@
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  python:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: python -m unittest -v
+        working-directory: passwort-checker
+      - run: python -m unittest -v
+        if: always()
+        working-directory: foto-metadaten-entferner
+      - run: python -m unittest -v
+        if: always()
+        working-directory: security-header-checker
+      - run: python -m unittest -v
+        if: always()
+        working-directory: arp-waechter
+      - run: python -m unittest -v
+        if: always()
+        working-directory: honeypot
+  datenschutz-scanner:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: datenschutz-scanner
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: node scanner.mjs example.com
